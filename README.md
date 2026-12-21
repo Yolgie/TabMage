@@ -20,6 +20,9 @@ addons.mozilla.org, or use Firefox Developer Edition with `xpinstall.signatures.
 ## Development
 
 ```sh
+npm install       # dev tools + enables the pre-commit hook (lint + tests)
+npm run lint      # ESLint + web-ext lint (Mozilla's extension validator)
+npm run lint:fix  # auto-fix ESLint issues
 npm test          # domain grouping unit tests
 npm run build     # -> dist/tabmage-<version>.zip
 sh scripts/make_icons.sh   # render assets/icon.svg -> src/icons (needs rsvg-convert)

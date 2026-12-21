@@ -4,6 +4,15 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "build": "sh scripts/build.sh"
+    "lint": "eslint . && web-ext lint --source-dir src --warnings-as-errors",
+    "lint:fix": "eslint . --fix",
+    "build": "sh scripts/build.sh",
+    "prepare": "node scripts/install-hooks.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "web-ext": "10.10.0"
   }
 }
