@@ -1,0 +1,12 @@
+# Normalize line endings: text files are stored with LF in the repo and checked out with LF
+# (also on Windows), so shell hooks and scripts keep working everywhere.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+*.xpi binary
