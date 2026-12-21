@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { registrableDomain, hostOf, buildTree, childrenOf, allTabs, parseSuffixList } from '../src/domain.js';
+import { registrableDomain, hostOf, buildTree, childrenOf, allTabs, parseSuffixList, filterTabs, findNode } from '../src/domain.js';
 
 test('registrableDomain', () => {
   assert.equal(registrableDomain('git.internal.example.com'), 'example.com');
@@ -58,4 +58,35 @@ test('parseSuffixList normalises user input and reports invalid lines', () => {
     suffixes: ['co.uk', 'github.io', 'pages.dev', 'foo.bar'],
     ignored: ['com', 'https://x.y/'],
   });
+});
+
+test('hostOf drops a trailing dot', () => {
+  assert.equal(hostOf('https://example.com./x').host, 'example.com');
+});
+
+test('filterTabs matches address or title, case-insensitive', () => {
+  const tabs = [
+    { id: 1, url: 'https://jira.example.com/browse/A-1', title: 'Fix login' },
+    { id: 2, url: 'https://git.internal.example.com/repo', title: 'Repo' },
+    { id: 3, url: 'https://github.com/x', title: 'JIRA integration' },
+  ];
+  assert.deepEqual(filterTabs(tabs, 'Jira').map((t) => t.id), [1, 3]);
+  assert.deepEqual(filterTabs(tabs, '  ').map((t) => t.id), [1, 2, 3]);
+});
+
+test('closing a parent while filtering only covers matching tabs', () => {
+  const tabs = [
+    { id: 1, url: 'https://jira.example.com/a' },
+    { id: 2, url: 'https://git.internal.example.com/b' },
+    { id: 3, url: 'https://example.com/' },
+  ];
+  const roots = buildTree(filterTabs(tabs, 'jira'));
+  assert.deepEqual(allTabs(findNode(roots, 'example.com')).map((t) => t.id), [1]);
+});
+
+test('findNode finds nested groups', () => {
+  const roots = buildTree([{ id: 1, url: 'https://git.internal.example.com/' }, { id: 2, url: 'about:blank' }]);
+  assert.equal(findNode(roots, 'internal.example.com').count, 1);
+  assert.equal(findNode(roots, 'Browser pages').count, 1);
+  assert.equal(findNode(roots, 'nope.example.com'), null);
 });

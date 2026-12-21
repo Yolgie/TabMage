@@ -53,7 +53,7 @@ export function hostOf(url) {
   let u;
   try { u = new URL(url); } catch { return { host: '(unknown)', special: true }; }
   if (u.protocol === 'http:' || u.protocol === 'https:') {
-    return { host: u.hostname.replace(/^www\./, '').toLowerCase(), special: false };
+    return { host: u.hostname.replace(/^www\./, '').replace(/\.$/, '').toLowerCase(), special: false };
   }
   if (u.protocol === 'file:') return { host: 'Local files', special: true };
   return { host: 'Browser pages', special: true };
@@ -105,4 +105,21 @@ export function allTabs(node) {
   const out = [...node.tabs];
   for (const c of node.children.values()) out.push(...allTabs(c));
   return out;
+}
+
+/** Tabs whose address or title contains `query` (case-insensitive). */
+export function filterTabs(tabs, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return tabs;
+  return tabs.filter((t) => `${t.url || t.pendingUrl || ''}\n${t.title || ''}`.toLowerCase().includes(q));
+}
+
+/** Finds the node with the given name (a full hostname or group label) anywhere in the tree. */
+export function findNode(nodes, name) {
+  for (const n of nodes) {
+    if (n.name === name) return n;
+    const hit = findNode([...n.children.values()], name);
+    if (hit) return hit;
+  }
+  return null;
 }

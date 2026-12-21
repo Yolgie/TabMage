@@ -9,7 +9,8 @@
     <strong>TabMage</strong>
     <span id="summary"></span>
   </header>
-  <input id="filter" type="search" placeholder="Filter domains…" autofocus>
+  <input id="filter" type="search" placeholder="Filter by domain or title…" aria-label="Filter tabs by domain or title" autofocus>
+  <div id="error" class="error" role="alert" hidden></div>
   <ul id="tree" class="tree"></ul>
   <footer><button id="settings" class="link">Settings</button><button id="debug" class="link" title="Copy details about tabs that aren't normal web pages">Copy debug info</button></footer>
   <script type="module" src="popup.js"></script>

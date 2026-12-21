@@ -54,3 +54,12 @@ ul.tree ul { margin-left: 16px; border-left: 1px solid var(--line); }
 footer { display: flex; justify-content: space-between; padding: 6px 12px 8px; border-top: 1px solid var(--line); margin-top: 4px; }
 .link { border: 0; background: none; color: var(--muted); font-size: 11px; cursor: pointer; padding: 0; }
 .link:hover { text-decoration: underline; color: var(--fg); }
+button.name {
+  border: 0; background: none; padding: 0; font: inherit; text-align: left; color: inherit; min-width: 0;
+}
+button:focus-visible { outline: 2px solid #6a42e0; outline-offset: 1px; }
+.error {
+  margin: 0 12px 6px; padding: 6px 8px; border-radius: 6px; font-size: 12px;
+  color: var(--danger); border: 1px solid var(--danger);
+}
+.error[hidden] { display: none; }
