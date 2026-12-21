@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # minor/patch updates together in one PR; major updates get their own PR each
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
