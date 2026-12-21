@@ -9,6 +9,7 @@
     "build": "sh scripts/build.sh",
     "prepare": "node scripts/install-hooks.js"
   },
+  "license": "Unlicense",
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.17.0",

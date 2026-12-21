@@ -28,3 +28,11 @@ npm run build     # -> dist/tabmage-<version>.zip
 sh scripts/make_icons.sh   # render assets/icon.svg -> src/icons (needs rsvg-convert)
 ```
 
+## About
+
+Made by a human engineer with AI assistance: the idea, requirements, design decisions and testing
+are human; much of the code and the icon were written with an AI coding assistant and reviewed by a human.
+
+## License
+
+Released into the public domain under [The Unlicense](LICENSE).
