@@ -1,9 +1,9 @@
 // Domain parsing + tab tree building. Pure logic, no browser APIs (unit-testable in Node).
 
-// Multi-label public suffixes we care about. Not the full Public Suffix List,
-// but covers the common cases (incl. Austrian ones) and hosting platforms where
-// every subdomain belongs to a different owner.
-const MULTI_PART_SUFFIXES = new Set([
+// Domain endings under which every subdomain belongs to a different owner, so
+// "news.bbc.co.uk" groups as "bbc.co.uk" (not "co.uk"). Not the full Public Suffix List,
+// just common cases. Users can edit this list on the options page; these are the defaults.
+export const DEFAULT_MULTI_PART_SUFFIXES = [
   'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'me.uk', 'ltd.uk', 'plc.uk',
   'co.at', 'or.at', 'ac.at', 'gv.at',
   'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au',
@@ -12,17 +12,40 @@ const MULTI_PART_SUFFIXES = new Set([
   'github.io', 'gitlab.io', 'pages.dev', 'workers.dev', 'vercel.app',
   'netlify.app', 'herokuapp.com', 'web.app', 'firebaseapp.com',
   'azurewebsites.net', 'cloudfront.net', 'blogspot.com',
-]);
+];
 
+const DEFAULT_SET = new Set(DEFAULT_MULTI_PART_SUFFIXES);
 const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
 
-/** Returns the registrable "main" domain, e.g. git.internal.example.com -> example.com */
-export function registrableDomain(host) {
+/**
+ * Returns the registrable "main" domain: git.internal.example.com -> example.com.
+ * If the host ends in one of `suffixes`, one more label is kept (longest match wins),
+ * e.g. with "internal.example.com" in the list, git.internal.example.com is its own group.
+ */
+export function registrableDomain(host, suffixes = DEFAULT_SET) {
   if (!host || IPV4.test(host) || host.includes(':') || !host.includes('.')) return host;
   const labels = host.split('.');
-  const lastTwo = labels.slice(-2).join('.');
-  const n = MULTI_PART_SUFFIXES.has(lastTwo) ? 3 : 2;
-  return labels.slice(-n).join('.');
+  for (let i = 0; i < labels.length - 1; i++) {
+    if (suffixes.has(labels.slice(i + 1).join('.'))) return labels.slice(i).join('.');
+  }
+  return labels.slice(-2).join('.');
+}
+
+/**
+ * Parses the user's suffix list (one per line; blank lines and # comments ignored).
+ * Returns the cleaned, de-duplicated entries plus the lines that were ignored as invalid.
+ */
+export function parseSuffixList(text) {
+  const suffixes = [];
+  const ignored = [];
+  for (const line of text.split(/\r?\n/)) {
+    const raw = line.replace(/#.*/, '').trim();
+    if (!raw) continue;
+    const s = raw.toLowerCase().replace(/^\*?\.+/, '').replace(/\.+$/, '');
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(s)) ignored.push(raw);
+    else if (!suffixes.includes(s)) suffixes.push(s);
+  }
+  return { suffixes, ignored };
 }
 
 /** Grouping key for a tab URL: hostname for web pages, a pseudo-group for everything else. */
@@ -45,11 +68,11 @@ function newNode(name) {
  * Each node: { name, tabs (tabs on exactly this host), children: Map, count (all tabs below) }.
  * Returns top-level nodes sorted by count desc.
  */
-export function buildTree(tabs) {
+export function buildTree(tabs, suffixes = DEFAULT_SET) {
   const roots = new Map();
   for (const tab of tabs) {
     const { host, special } = hostOf(tab.url || tab.pendingUrl || '');
-    const root = special ? host : registrableDomain(host);
+    const root = special ? host : registrableDomain(host, suffixes);
     if (!roots.has(root)) roots.set(root, newNode(root));
     let node = roots.get(root);
     node.count++;

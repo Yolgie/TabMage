@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { registrableDomain, hostOf, buildTree, childrenOf, allTabs } from '../src/domain.js';
+import { registrableDomain, hostOf, buildTree, childrenOf, allTabs, parseSuffixList } from '../src/domain.js';
 
 test('registrableDomain', () => {
   assert.equal(registrableDomain('git.internal.example.com'), 'example.com');
@@ -41,4 +41,21 @@ test('buildTree nests subdomains with counts', () => {
   assert.deepEqual(childrenOf(internal).map((c) => c.name), ['git.internal.example.com', 'wiki.internal.example.com']);
   assert.deepEqual(allTabs(internal).map((t) => t.id).sort(), [2, 3]);
   assert.equal(allTabs(ex).length, 5);
+});
+
+test('custom suffixes: longest match wins', () => {
+  const custom = new Set(['co.uk', 'internal.example.com']);
+  assert.equal(registrableDomain('git.internal.example.com', custom), 'git.internal.example.com');
+  assert.equal(registrableDomain('jira.example.com', custom), 'example.com');
+  assert.equal(registrableDomain('someone.github.io', custom), 'github.io'); // not in custom list
+  const roots = buildTree([{ id: 1, url: 'https://git.internal.example.com/x' }, { id: 2, url: 'https://example.com' }], custom);
+  assert.deepEqual(roots.map((r) => r.name).sort(), ['example.com', 'git.internal.example.com']);
+});
+
+test('parseSuffixList normalises user input and reports invalid lines', () => {
+  const text = '# my list\n  CO.UK \n.github.io\n*.pages.dev\n\ncom\nco.uk\nfoo.bar.  # comment\nhttps://x.y/\r\n';
+  assert.deepEqual(parseSuffixList(text), {
+    suffixes: ['co.uk', 'github.io', 'pages.dev', 'foo.bar'],
+    ignored: ['com', 'https://x.y/'],
+  });
 });

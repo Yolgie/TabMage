@@ -51,6 +51,6 @@ ul.tree ul { margin-left: 16px; border-left: 1px solid var(--line); }
 .favicon { width: 16px; height: 16px; flex: none; }
 .pin { font-size: 11px; color: var(--muted); }
 .empty-state { padding: 16px; color: var(--muted); text-align: center; }
-footer { padding: 6px 12px 8px; border-top: 1px solid var(--line); margin-top: 4px; text-align: right; }
+footer { display: flex; justify-content: space-between; padding: 6px 12px 8px; border-top: 1px solid var(--line); margin-top: 4px; }
 .link { border: 0; background: none; color: var(--muted); font-size: 11px; cursor: pointer; padding: 0; }
 .link:hover { text-decoration: underline; color: var(--fg); }

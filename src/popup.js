@@ -1,4 +1,5 @@
 import { buildTree, childrenOf, allTabs } from './domain.js';
+import { loadSuffixes } from './settings.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 const CONFIRM_THRESHOLD = 10; // ask for a second click when closing this many tabs or more
@@ -9,6 +10,7 @@ const filterEl = document.getElementById('filter');
 
 // Remember which domains are drilled down, so e.g. example.com stays split up.
 let expanded = new Set();
+let suffixes;
 
 async function loadExpanded() {
   const { expanded: saved = [] } = await api.storage.local.get('expanded');
@@ -33,7 +35,7 @@ async function render() {
   summaryEl.textContent = `${tabs.length} tabs · ${windows} window${windows === 1 ? '' : 's'}`;
 
   const q = filterEl.value.trim().toLowerCase();
-  let roots = stable(buildTree(tabs));
+  let roots = stable(buildTree(tabs, suffixes));
   if (q) roots = roots.filter((r) => matches(r, q));
 
   treeEl.replaceChildren(...roots.map((n) => renderNode(n, q)));
@@ -65,7 +67,8 @@ function renderNode(node, q) {
   toggle.title = kids.length ? 'Split into subdomains' : 'Show tabs';
   const flip = () => {
     if (!canExpand) return;
-    expanded.has(node.name) ? expanded.delete(node.name) : expanded.add(node.name);
+    if (expanded.has(node.name)) expanded.delete(node.name);
+    else expanded.add(node.name);
     saveExpanded();
     render();
   };
@@ -185,7 +188,13 @@ debugBtn.addEventListener('click', async () => {
   }
 });
 
+document.getElementById('settings').addEventListener('click', () => {
+  api.runtime.openOptionsPage();
+  window.close();
+});
+
 filterEl.addEventListener('input', render);
 await loadExpanded();
+suffixes = new Set(await loadSuffixes());
 render();
 debugInfo().then((info) => console.debug('TabMage debug info', info));

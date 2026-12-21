@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TabMage settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>TabMage settings</h1>
+
+  <h2>Multi-part domain endings</h2>
+  <p>
+    Tabs are grouped by their main domain, normally the last two parts of the address
+    (<code>jira.example.com</code> → <code>example.com</code>).
+    For the endings listed here, one more part is kept, so <code>news.bbc.co.uk</code>
+    groups as <code>bbc.co.uk</code> and <code>someone.github.io</code> gets its own group.
+  </p>
+  <p>
+    You can also add your own, e.g. <code>internal.example.com</code> to show
+    <code>git.internal.example.com</code> and <code>wiki.internal.example.com</code> as separate top-level groups.
+  </p>
+  <p class="hint">One per line. Lines starting with <code>#</code> are ignored. The longest matching ending wins.
+    Only your changes to the defaults are stored, so future improvements to the defaults still apply.</p>
+
+  <textarea id="suffixes" spellcheck="false" rows="18"></textarea>
+
+  <div class="actions">
+    <button id="save">Save</button>
+    <button id="reset" class="secondary">Reset to defaults</button>
+    <span id="status" role="status"></span>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

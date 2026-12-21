@@ -7,6 +7,9 @@ grouped by main domain, with drill-down into subdomains and one-click "close all
 - **✕ Close** closes every tab in that group (incl. subdomains). Pinned tabs are kept. 10+ tabs need a second click.
 - Click a tab title to jump to it. Expanded groups are remembered between popup openings.
 - Filter box narrows the list by domain name.
+- **Settings** (link in the popup footer): edit the list of multi-part domain endings such as `co.uk` or
+  `github.io`, where one more part of the address is kept for grouping. Add your own, e.g. `internal.example.com`, to
+  give each of its subdomains its own top-level group. Stored in browser sync storage, defaults in `src/domain.js`.
 
 ## Install (development)
 
