@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#9b7bff"/>
+      <stop offset="0.45" stop-color="#6a42e0"/>
+      <stop offset="1" stop-color="#2f1878"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a66fb"/>
+      <stop offset="1" stop-color="#3a1f8c"/>
+    </linearGradient>
+    <linearGradient id="brimTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d5cf0"/>
+      <stop offset="0.5" stop-color="#5432c4"/>
+      <stop offset="1" stop-color="#2c1672"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd25e"/>
+      <stop offset="0.55" stop-color="#f0a524"/>
+      <stop offset="1" stop-color="#a8620c"/>
+    </linearGradient>
+    <linearGradient id="tabLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff0c2"/>
+    </linearGradient>
+    <linearGradient id="tabDim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d1"/>
+      <stop offset="1" stop-color="#f3d68c"/>
+    </linearGradient>
+    <radialGradient id="foldShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14093a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#14093a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="coneClip"><path id="conePath" d="M33 97 C40 72 50 50 56 32 C59 22 65 15 73 14 C80 13 85 18 84 27 C83 48 88 76 95 97 Z"/></clipPath>
+  </defs>
+
+  <!-- brim: underside rim, then top surface -->
+  <path d="M5 99 C5 88 34 82 64 82 C94 82 123 88 123 99 C123 109 96 116 64 116 C32 116 5 109 5 99 Z" fill="#1d0e4d"/>
+  <path d="M6 97 C6 87 34 81 64 81 C94 81 122 87 122 97 C122 106 96 112 64 112 C32 112 6 106 6 97 Z" fill="url(#brimTop)"/>
+  <path d="M14 96 C20 90 40 86.5 64 86.5" fill="none" stroke="#a88cff" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- cone -->
+  <use href="#conePath" fill="url(#cone)"/>
+  <g clip-path="url(#coneClip)">
+    <!-- shadow cast by the folded-over tip -->
+    <ellipse cx="80" cy="32" rx="14" ry="10" fill="url(#foldShadow)"/>
+    <!-- fabric creases -->
+    <path d="M52 62 C58 56 66 54 74 56" fill="none" stroke="#2a1470" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M47 75 C55 70 64 69 72 71" fill="none" stroke="#2a1470" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    <path d="M58 40 C62 37 67 36 71 37" fill="none" stroke="#2a1470" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+  </g>
+  <!-- rim light on the left edge -->
+  <path d="M36 92 C42 70 50 50 55.5 34" fill="none" stroke="#c2adff" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- folded-over tip drooping to the right -->
+  <path d="M60 24 C64 13 76 8 88 12 C99 16 107 27 112 44 C113 47 110 48 108.5 45.5 C103 35 96 28 87 26 C80 25 76 29 75 33 C70 30 64 28 60 24 Z" fill="url(#tip)"/>
+  <path d="M64 19 C70 12 80 10 89 14 C97 18 103 26 107 36" fill="none" stroke="#b39bff" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+  <path d="M75 33 C77 28 81 26 87 26" fill="none" stroke="#1d0e4d" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- sparkles -->
+  <path d="M58 46 L59.6 50.4 L64 52 L59.6 53.6 L58 58 L56.4 53.6 L52 52 L56.4 50.4 Z" fill="#ffd25e"/>
+  <path d="M71 47 L71.9 49.1 L74 50 L71.9 50.9 L71 53 L70.1 50.9 L68 50 L70.1 49.1 Z" fill="#ffe7a3"/>
+
+  <!-- tab "cards" tucked behind the ribbon (middle = active tab); bottoms are hidden by the band -->
+  <path transform="rotate(-10 46 92)" d="M38 94 L39.8 74.5 Q40.2 71.5 43.2 71.5 L50.8 71.5 Q53.8 71.5 54.2 74.5 L56 94 Z" fill="url(#tabDim)" stroke="#7a4306" stroke-width="0.9"/>
+  <path transform="rotate(10 82 92)" d="M72 94 L73.8 74.5 Q74.2 71.5 77.2 71.5 L84.8 71.5 Q87.8 71.5 88.2 74.5 L90 94 Z" fill="url(#tabDim)" stroke="#7a4306" stroke-width="0.9"/>
+  <path d="M55 96 L57 71.5 Q57.4 68 60.8 68 L67.2 68 Q70.6 68 71 71.5 L73 96 Z" fill="url(#tabLight)" stroke="#7a4306" stroke-width="0.9"/>
+
+  <!-- ribbon band, curving around the cone -->
+  <path d="M36.5 85 Q64 93 91.5 85 L95 97 Q64 107 33 97 Z" fill="url(#band)"/>
+  <path d="M36.5 83.6 Q64 91.6 91.5 83.6" fill="none" stroke="#5a3006" stroke-width="1.6" opacity="0.35"/>
+  <path d="M36.5 85 Q64 93 91.5 85" fill="none" stroke="#ffe8a8" stroke-width="1.2" opacity="0.9"/>
+  <path d="M33 97 Q64 107 95 97" fill="none" stroke="#7a4306" stroke-width="1.2" opacity="0.8"/>
+
+</svg>
