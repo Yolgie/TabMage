@@ -49,6 +49,10 @@ There is no CI: before merging a Dependabot PR, pull it and run `npm install && 
 Made by a human engineer with AI assistance: the idea, requirements, design decisions and testing
 are human; much of the code and the icon were written with an AI coding assistant and reviewed by a human.
 
+## Privacy
+
+TabMage collects no data and makes no network requests. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 Released into the public domain under [The Unlicense](LICENSE).

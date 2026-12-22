@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "See all open tabs grouped by domain, drill into subdomains and close whole groups at once.",
   "author": "Matthias 'Yolgie' Holzinger",
+  "homepage_url": "https://github.com/Yolgie/TabMage",
   "permissions": [
     "tabs",
     "storage"
